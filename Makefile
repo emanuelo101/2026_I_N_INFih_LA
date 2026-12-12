@@ -1,5 +1,6 @@
 USERNAME ?= emanuelo101
 TAG=$(USERNAME)/hello-world-printer
+IMAGE_TAG ?= latest
 
 deps:
 	pip install -r requirements.txt; \
@@ -26,12 +27,8 @@ docker_run: docker_build
 
 docker_push: docker_build
 	@docker login --username $(USERNAME) --password $${DOCKER_PASSWORD}; \
-	docker tag hello-world-printer $(TAG); \
-	docker push $(TAG); \
+	docker tag hello-world-printer $(TAG):$(IMAGE_TAG); \
+	docker tag hello-world-printer $(TAG):latest; \
+	docker push $(TAG):$(IMAGE_TAG); \
+	docker push $(TAG):latest; \
 	docker logout;
-
-deploy-azure:
-	az containerapp update \
-		-n hello-world-printer \
-		-g hello-rg \
-		--image docker.io/$(TAG):latest

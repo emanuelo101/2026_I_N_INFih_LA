@@ -11,7 +11,7 @@ jobs:
       - run: make lint
       - run: make test
       - run: make docker_build
-      - run: make docker_push
+      - run: make docker_push IMAGE_TAG=$CIRCLE_SHA1
 
   deploy-azure:
     docker:
@@ -31,7 +31,7 @@ jobs:
             az containerapp update \
               -n hello-world-printer \
               -g hello-rg \
-              --image docker.io/emanuelo101/hello-world-printer:latest
+              --image docker.io/emanuelo101/hello-world-printer:$CIRCLE_SHA1
 
 workflows:
   basic:
