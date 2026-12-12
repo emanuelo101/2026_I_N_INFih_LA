@@ -28,7 +28,10 @@ jobs:
       - run:
           name: Deploy new image to Azure Container Apps
           command: |
-            make deploy-azure
+            az containerapp update \
+              -n hello-world-printer \
+              -g hello-rg \
+              --image docker.io/emanuelo101/hello-world-printer:latest
 
 workflows:
   basic:
