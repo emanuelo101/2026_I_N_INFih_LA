@@ -13,7 +13,31 @@ jobs:
       - run: make docker_build
       - run: make docker_push
 
+  deploy-azure:
+    docker:
+      - image: mcr.microsoft.com/azure-cli:latest
+    steps:
+      - checkout
+      - run:
+          name: Login to Azure via OIDC
+          command: |
+            az login --service-principal \
+              -u "$AZURE_CLIENT_ID" \
+              --tenant "$AZURE_TENANT_ID" \
+              --federated-token "$CIRCLE_OIDC_TOKEN_V2"
+      - run:
+          name: Deploy new image to Azure Container Apps
+          command: |
+            make deploy-azure
+
 workflows:
   basic:
     jobs:
       - build-and-test
+      - deploy-azure:
+          context: azure
+          requires:
+            - build-and-test
+          filters:
+            branches:
+              only: master

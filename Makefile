@@ -1,3 +1,4 @@
+USERNAME ?= emanuelo101
 TAG=$(USERNAME)/hello-world-printer
 
 deps:
@@ -28,3 +29,9 @@ docker_push: docker_build
 	docker tag hello-world-printer $(TAG); \
 	docker push $(TAG); \
 	docker logout;
+
+deploy-azure:
+	az containerapp update \
+		-n hello-world-printer \
+		-g hello-rg \
+		--image docker.io/$(TAG):latest
