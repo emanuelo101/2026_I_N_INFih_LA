@@ -4,7 +4,7 @@ from hello_world.formater import SUPPORTED, PLAIN
 from flask import request
 
 moje_imie = "Emanuel"
-msg = "Hello World!"
+msg = "Hello World v2 - CD dziala!"
 
 
 @app.route('/')
