@@ -17,3 +17,13 @@ class FlaskrTestCase(unittest.TestCase):
             b'{ "imie":"Emanuel", "msg":"Hello World v2 - CD dziala!"}'
         )
         self.assertEqual(expected, rv.data)
+
+    def test_msg_with_xml_output(self):
+        rv = self.app.get('/?output=xml')
+        expected = (
+            b'<greetings>\n'
+            b'  <name>Emanuel</name>\n'
+            b'  <msg>Hello World v2 - CD dziala!</msg>\n'
+            b'</greetings>'
+        )
+        self.assertEqual(expected, rv.data)
