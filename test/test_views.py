@@ -1,4 +1,6 @@
+import json
 import unittest
+import xml.etree.ElementTree as ET
 from hello_world import app
 
 
@@ -13,24 +15,26 @@ class FlaskrTestCase(unittest.TestCase):
 
     def test_msg_with_output(self):
         rv = self.app.get('/?output=json')
-        expected = (
-            b'{ "imie":"Emanuel", "msg":"Hello World v2 - CD dziala!"}'
+        data = json.loads(rv.data)
+        self.assertEqual(
+            {"imie": "Emanuel", "msg": "Hello World v2 - CD dziala!"},
+            data
         )
-        self.assertEqual(expected, rv.data)
 
     def test_msg_with_xml_output(self):
         rv = self.app.get('/?output=xml')
-        expected = (
-            b'<greetings>\n'
-            b'  <name>Emanuel</name>\n'
-            b'  <msg>Hello World v2 - CD dziala!</msg>\n'
-            b'</greetings>'
+        root = ET.fromstring(rv.data)
+        self.assertEqual("greetings", root.tag)
+        self.assertEqual("Emanuel", root.find("name").text)
+        self.assertEqual(
+            "Hello World v2 - CD dziala!",
+            root.find("msg").text
         )
-        self.assertEqual(expected, rv.data)
 
     def test_msg_with_custom_name(self):
         rv = self.app.get('/?name=apolonia&output=json')
-        expected = (
-            b'{ "imie":"apolonia", "msg":"Hello World v2 - CD dziala!"}'
+        data = json.loads(rv.data)
+        self.assertEqual(
+            {"imie": "apolonia", "msg": "Hello World v2 - CD dziala!"},
+            data
         )
-        self.assertEqual(expected, rv.data)

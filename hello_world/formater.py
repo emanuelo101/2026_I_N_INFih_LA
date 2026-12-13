@@ -1,3 +1,6 @@
+import json
+import xml.etree.ElementTree as ET
+
 PLAIN = "plain"
 PLAIN_UP = "plain_uppercase"
 PLAIN_LO = "plain_lowercase"
@@ -23,17 +26,17 @@ def get_formatted(msg, imie, format):
 
 
 def format_to_xml(msg, imie):
-    return (
-        '<greetings>\n'
-        '  <name>' + imie + '</name>\n'
-        '  <msg>' + msg + '</msg>\n'
-        '</greetings>'
-    )
+    root = ET.Element("greetings")
+    name_el = ET.SubElement(root, "name")
+    name_el.text = imie
+    msg_el = ET.SubElement(root, "msg")
+    msg_el.text = msg
+    ET.indent(root, space="  ")
+    return ET.tostring(root, encoding="unicode")
 
 
 def format_to_json(msg, imie):
-    return ('{ "imie":"' + imie + '", "msg":"' +
-            msg + '"}')
+    return json.dumps({"imie": imie, "msg": msg})
 
 
 def plain_text(msg, imie):
